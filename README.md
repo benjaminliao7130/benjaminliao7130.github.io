@@ -1,2 +1,2 @@
-# benjaminliao7130.github.io
-Personal engineering portfolio showcasing robotics, hardware design, and system integration.
+# Engineering Portfolio
+Static HTML/CSS website. Upload the contents of this folder to the root of the GitHub Pages repository. Review all project claims and photo permissions before publishing. No phone number or transcript included.
