@@ -1,1 +1,108 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Benjamin Liao — electrical engineering portfolio, robotics, embedded hardware and analog circuits."><title>Dual Motor Control Board | Benjamin Liao</title><link rel="stylesheet" href="style.css"></head><body><header><nav><a class="brand" href="index.html">BL / ENGINEERING</a><div class="navlinks"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="assets/Benjamin_Liao_CV.pdf">CV</a><a href="mailto:benjamin940923@gmail.com">Contact</a></div></nav></header><main class="detail"><div class="detailhero"><a href="index.html#projects">← All projects</a><p class="eyebrow">Embedded hardware </p><h1>Dual Motor Control Board</h1><p class="meta">Independent hardware development · FRC tool · 2026</p><p class="lede">A standalone ATmega328P controller for parallel mechanism testing without a full robot control stack.</p><div class="actions"><a class="btn" href="https://hackmd.io/@HTBK0o2XQSq0EphfU2jJEg/SyGwf1IBGe" target="_blank" rel="noopener noreferrer">Technical article ↗</a><a class="btn" href="https://github.com/benjaminliao7130/FRC7130_Motor_Board" target="_blank" rel="noopener noreferrer">Source code ↗</a><a class="btn" href="https://www.chiefdelphi.com/t/dual-motor-control-board-for-prototyping-powered-by-atmega328p/524315" target="_blank" rel="noopener noreferrer">Chief Delphi discussion ↗</a><a class="btn" href="https://wokwi.com/projects/470139142803249153" target="_blank" rel="noopener noreferrer">Wokwi circuit ↗</a></div></div><img class="cover" src="https://hackmd.io/_uploads/HJkf1zISzg.jpg" alt="Dual Motor Control Board" loading="lazy" decoding="async"><div class="stats"><div class="stat"><strong>2</strong><span>PWM channels</span></div><div class="stat"><strong>50 Hz</strong><span>Hardware PWM</span></div><div class="stat"><strong>3</strong><span>Operating modes</span></div></div><div class="article"><section><h2>Problem &amp; design goal</h2><p>During the FRC build season, multiple subteams need to test mechanisms simultaneously. The controller replaces a bulky full robot control setup for simple PWM motor-controller testing.</p></section><section><h2>Electrical architecture</h2><p>12 V supply from the robot power distribution system → LM2596 5 V converter → ATmega328P with 16 MHz crystal. Two potentiometers provide commands to two external PWM motor controllers. A three-position switch, OLED, buzzer and WS2812B indicators provide the operator interface.</p></section><section><h2>Control and safety</h2><p>The firmware checks neutral inputs at startup, offers IDLE, FULL and FINE modes, applies a ±5% deadzone and slew-rate limiting, and drives hardware Timer1 PWM at 50 Hz. Hardware PWM was selected to avoid timing jitter from addressable LED updates. FULL mode uses 5% command increments; FINE limits output to 50% with 1% increments.</p></section><section><h2>My contribution</h2><p>Designed the schematic, used automated PCB routing, assembled the hardware and published technical documentation. Firmware was developed with AI assistance. The box sends control signals to external motor controllers; it does not directly drive high-current motors.</p></section><section><h2>Engineering trade-off</h2><p>The published design estimates approximately US$10 for the box, excluding the external motor controllers and other system components. This is an estimate, not a measured production cost.</p></section></div><section class="section"><h2>Engineering gallery</h2><div class="gallery"><figure><img class="" src="https://hackmd.io/_uploads/H1dWPk8Szg.png" alt="Breadboard simulation (external controllers represented by servos)" loading="lazy" decoding="async"><figcaption>Breadboard simulation (external controllers represented by servos)</figcaption></figure><figure><img class="" src="https://hackmd.io/_uploads/ByYrP1Urzg.png" alt="Schematic / PCB design" loading="lazy" decoding="async"><figcaption>Schematic / PCB design</figcaption></figure><figure><img class="" src="https://hackmd.io/_uploads/r16oLkUSzl.jpg" alt="Manufactured PCB" loading="lazy" decoding="async"><figcaption>Manufactured PCB</figcaption></figure><figure><img class="" src="https://hackmd.io/_uploads/rJ9inbISMe.png" alt="Enclosure CAD" loading="lazy" decoding="async"><figcaption>Enclosure CAD</figcaption></figure><figure><img class="" src="https://hackmd.io/_uploads/HJkf1zISzg.jpg" alt="Assembled control box" loading="lazy" decoding="async"><figcaption>Assembled control box</figcaption></figure></div></section></main><footer>Benjamin (Pang-Min) Liao · Engineering Portfolio · 2026<br>Selected personal and team work; simulations and prototypes are labeled.</footer></body></html>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Benjamin Liao — electrical engineering portfolio, robotics, embedded hardware and analog circuits." name="description"/><title>Dual Motor Control Board | Benjamin Liao</title><link href="style.css" rel="stylesheet"/></head><body><header><nav><a class="brand" href="index.html">BL / ENGINEERING</a><div class="navlinks"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="assets/Benjamin_Liao_CV.pdf">CV</a><a href="mailto:benjamin940923@gmail.com">Contact</a></div></nav></header><main class="detail"><div class="detailhero"><a href="index.html#projects">← All projects</a><p class="eyebrow">Embedded hardware </p><h1>Dual Motor Control Board</h1><p class="meta">Independent hardware development · FRC tool · 2026</p><p class="lede">A standalone ATmega328P controller for parallel mechanism testing without a full robot control stack.</p></div><figure class="motor-hero-figure"><a href="https://hackmd.io/_uploads/rJ9inbISMe.png" rel="noopener" target="_blank"><img alt="SolidWorks CAD — enclosure and electronics assembly" class="cover" decoding="async" loading="lazy" src="assets/motor-cad.png" onerror="this.onerror=null;this.src='https://hackmd.io/_uploads/rJ9inbISMe.png';this.addEventListener('error',()=>{this.style.display='none';const n=document.createElement('div');n.className='image-unavailable';n.textContent=this.alt+' — image temporarily unavailable.';this.after(n)},{once:true})"/></a><figcaption>SolidWorks assembly of the standalone dual-channel motor control box.</figcaption></figure><div class="stats"><div class="stat"><strong>2</strong><span>PWM channels</span></div><div class="stat"><strong>50 Hz</strong><span>Hardware PWM</span></div><div class="stat"><strong>3</strong><span>Operating modes</span></div></div><div class="toc"><strong>On this page</strong><a href="#section-1">Project at a glance</a><a href="#section-2">Motivation</a><a href="#section-3">Goals</a><a href="#section-4">Hardware &amp; Power Integration</a><a href="#section-5">Software Features &amp; Operation Logic</a><a href="#section-6">Bill of Materials</a><a href="#section-7">Conclusion</a></div><div class="article"><section><h2 id="section-1">Project at a glance</h2><p>A compact, standalone two-channel PWM signal generator for FRC mechanism development. It enables parallel prototype testing without allocating a complete robot controller to each workbench. My responsibilities included schematic design, automated PCB routing, enclosure design and physical integration. Firmware development was AI-assisted.</p><div class="flow"><span>12 V input</span><span class="arr">→</span><span>LM2596 / 5 V</span><span class="arr">→</span><span>ATmega328P</span><span class="arr">→</span><span>2 × PWM outputs</span><span class="arr">→</span><span>External motor controllers</span></div><p>The board generates control signals; it is not a high-current motor driver.</p></section><section class="fullarticle"><p>Our team (FRC 7130) recently designed a Motor Control Board, and we wanted to share our project with the community. We built this to streamline our mechanism testing process, and we've successfully developed it into a standalone Dual Motor Control Box using an ATmega328P chip.</p>
+<h2 id="section-2">Motivation</h2>
+<p>During the FRC build season, testing multiple prototypes at the same time often causes bottlenecks. We simply didn't have enough spare roborio, which are often too bulky and expensive just to spin a simple prototype intake or shooter.</p>
+<h2 id="section-3">Goals</h2>
+<p>To design a compact, cost-effective, and standalone motor control box. Our goal is to empower multiple sub-teams to safely and independently test their mechanisms in parallel, streamlining our overall prototyping workflow without relying on the main robot electronics.</p>
+<h2 id="section-4">Hardware &amp; Power Integration</h2>
+<p>To make this control box seamlessly compatible with the standard FRC ecosystem, it is designed to draw power directly from a PDP or PDH (12V). Since our custom PCB and the ATmega328P operate on 5V logic, we integrated an <strong>LM2596 step-down converter</strong> inside the control box. This efficiently drops the 12V from the robot's power distribution down to the 5V needed for the microcontroller, sensors, and OLED display.</p>
+<h2 id="section-5">Software Features &amp; Operation Logic</h2>
+<p>We wrote the firmware using the Arduino IDE with safety and smooth operation in mind. Prototyping can be chaotic, so we wanted the controller to be as foolproof as possible. Here is how it operates:</p>
+<h3>Boot Safety Check:</h3>
+<p>When the board powers on, it checks the potentiometer positions. If they are not perfectly centered, the system will not arm. It flashes the LEDs, sounds the buzzer, and displays a warning on the OLED until the user zeroes the dials.</p>
+<h3>Three Operation Modes</h3>
+<p>Using a 3-position switch, users can select:</p>
+<ul>
+<li><strong>IDLE (Safe Mode):</strong> Motors are disabled. If a dial is turned, the buzzer and LEDs will warn the user.</li>
+<li><strong>FULL Mode (100%):</strong> Caps the maximum speed at 100% and uses a 5% resolution reading.</li>
+<li><strong>FINE Mode (50%):</strong> Caps the maximum speed at 50% and uses a 1% resolution reading for extremely precise mechanism tuning.</li>
+</ul>
+<h3>Software Ramping (Slew Rate Limit)</h3>
+<p>To prevent sudden current spikes or mechanical shocks to fragile prototypes, the code ramps the PWM signals up and down smoothly, rather than snapping instantly to the target speed.</p>
+<ul>
+<li><strong>Deadzone Protection:</strong> A ±5% center deadzone is hardcoded to filter out potentiometer noise and prevent mechanism drift when the dial is at rest.</li>
+<li><strong>Instant UI Feedback:</strong> The 1.3" OLED provides real-time speed percentages, modes, and motor directions. Additionally, dedicated WS2812B LEDs for each motor change colors (Green for forward, Red for reverse) and blink at rates proportional to the motor speed.</li>
+</ul>
+<h2 id="section-6">Bill of Materials</h2>
+<p>If you want to build this yourself, the component list is very straightforward. You can build it on a breadboard to test, or solder it up like we did!</p>
+<h3>Arduino UNO (Breadboard) Version:</h3>
+<ul>
+<li>1x Arduino UNO</li>
+<li>1x Breadboard</li>
+<li>2x B10K Potentiometers (Rotary)</li>
+<li>1x 5V Buzzer</li>
+<li>1x 3-Position Rocker Switch</li>
+<li>2x WS2812B LED modules (or a short strip)</li>
+<li>1x 1.3" OLED Display (I2C)</li>
+</ul>
+<h3>Custom PCB (Standalone Box) Version:</h3>
+<ul>
+<li>1x ATmega328P IC (The brain, taken from an UNO or bought bare)</li>
+<li>1x LM2596 Step-Down Converter (12V to 5V for PDH/PDP compatibility)</li>
+<li>1x 16MHz Crystal Oscillator</li>
+<li>2x 22pF Ceramic Capacitors (for the crystal)</li>
+<li>2x 104 (0.1µF) Ceramic Capacitors (for decoupling)</li>
+<li>1x 10kΩ Resistor (for the reset pin)</li>
+<li>2x B10K Potentiometers (Rotary)</li>
+<li>1x 5V Buzzer</li>
+<li>1x 3-Position Rocker Switch</li>
+<li>2x WS2812B LEDs</li>
+<li>1x 1.3" OLED Display (I2C)</li>
+</ul>
+<p>Below, you can find our system architecture, the bare PCB we manufactured, the final assembled Motor Control Box, and our code.</p>
+<h3><a href="https://wokwi.com/projects/470139142803249153">Arduino Circuit Diagram</a></h3>
+<hr/>
+<div><figure class="motor-figure"><a href="https://hackmd.io/_uploads/H1dWPk8Szg.png" rel="noopener" target="_blank"><img alt="Arduino UNO breadboard simulation wiring diagram" src="assets/motor-wokwi.png" onerror="this.onerror=null;this.src='https://hackmd.io/_uploads/H1dWPk8Szg.png';this.addEventListener('error',()=>{this.style.display='none';const n=document.createElement('div');n.className='image-unavailable';n.textContent=this.alt+' — image temporarily unavailable.';this.after(n)},{once:true})"/></a><figcaption>Arduino UNO breadboard simulation wiring diagram</figcaption></figure></div>
+<p>In the breadboard diagram above, the two servo motors are used purely for illustration to represent the actual FRC motor controllers. We intentionally color-coded the signal wires Green and Yellow to mimic standard FRC CAN bus wiring, but please note that this control board drives the controllers using PWM signals, not CAN.</p>
+<h3>Sheet &amp; PCB</h3>
+<hr/>
+<div><figure class="motor-figure"><a href="https://hackmd.io/_uploads/ByYrP1Urzg.png" rel="noopener" target="_blank"><img alt="ATmega328P schematic — power, I/O and PWM signal connections" src="assets/motor-schematic.png" onerror="this.onerror=null;this.src='https://hackmd.io/_uploads/ByYrP1Urzg.png';this.addEventListener('error',()=>{this.style.display='none';const n=document.createElement('div');n.className='image-unavailable';n.textContent=this.alt+' — image temporarily unavailable.';this.after(n)},{once:true})"/></a><figcaption>ATmega328P schematic — power, I/O and PWM signal connections</figcaption></figure>
+<figure class="motor-figure"><a href="https://hackmd.io/_uploads/r16oLkUSzl.jpg" rel="noopener" target="_blank"><img alt="Fabricated custom PCB — assembled and bare boards" src="assets/motor-pcb.jpg" onerror="this.onerror=null;this.src='https://hackmd.io/_uploads/r16oLkUSzl.jpg';this.addEventListener('error',()=>{this.style.display='none';const n=document.createElement('div');n.className='image-unavailable';n.textContent=this.alt+' — image temporarily unavailable.';this.after(n)},{once:true})"/></a><figcaption>Fabricated custom PCB — assembled and bare boards</figcaption></figure></div>
+<h3><a href="https://drive.google.com/file/d/1ooQ4vIvRVskGYHKKD-O_IdLSw7O29lXs/view?usp=sharing">Motor Control Box</a></h3>
+<hr/>
+<div><figure class="motor-figure"><a href="https://hackmd.io/_uploads/rJ9inbISMe.png" rel="noopener" target="_blank"><img alt="SolidWorks CAD — enclosure and electronics assembly" src="assets/motor-cad.png" onerror="this.onerror=null;this.src='https://hackmd.io/_uploads/rJ9inbISMe.png';this.addEventListener('error',()=>{this.style.display='none';const n=document.createElement('div');n.className='image-unavailable';n.textContent=this.alt+' — image temporarily unavailable.';this.after(n)},{once:true})"/></a><figcaption>SolidWorks CAD — enclosure and electronics assembly</figcaption></figure>
+We have also included the SolidWorks CAD files for the control box enclosure. Feel free to adjust the dimensions and modify the sketches to fit the specific thickness of your wood/acrylic panels, or to accommodate different switches and hardware components you might have on hand!</div>
+<h3><a href="https://github.com/benjaminliao7130/FRC7130_Motor_Board.git">Arduino Code</a></h3>
+<hr/>
+
+<p>If you are building the custom PCB version, you don't need a dedicated ISP programmer. You can simply insert the bare ATmega328P chip into a standard Arduino UNO board, upload the code via USB as usual, disconnect the power, carefully extract the programmed IC, and install it directly onto custom PCB socket.
+You might notice the code completely bypasses the standard <code>Servo.h</code> library and directly manipulates the ATmega328P's Timer1 hardware registers. This is intentional. The standard servo library relies on system interrupts, which get severely disrupted by <code>FastLED</code> when updating the WS2812B LEDs, causing the motors to twitch and jitter. Using low-level hardware PWM ensures a rock-solid 50Hz control signal regardless of LED activity.</p>
+<h2 id="section-7">Conclusion</h2>
+<p>To put our motivation into perspective, here is a quick comparison between using our custom control box versus spinning up a standard NI RoboRIO 2.0 for a simple prototype test:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Feature</th>
+<th style="text-align:left">FRC 7130 Motor Box</th>
+<th style="text-align:left">NI RoboRIO 2.0 Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Estimated Cost</strong></td>
+<td style="text-align:left">~$10 USD</td>
+<td style="text-align:left">~$485 USD (Controller only)*</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Dimensions</strong></td>
+<td style="text-align:left">100mm x 100mm x 50mm</td>
+<td style="text-align:left">~144mm x 144mm x 38mm</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Required Peripherals</strong></td>
+<td style="text-align:left">Any 12V DC power supply (~1A)</td>
+<td style="text-align:left">Radio, PDP/PDH, Ethernet/WiFi, Laptop</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Portability</strong></td>
+<td style="text-align:left">High (Fits in one hand)</td>
+<td style="text-align:left">Low (Requires FRC electrical system)</td>
+</tr>
+</tbody>
+</table>
+<p><em>\</em>Note: The $485 price tag is for the RoboRIO 2.0 alone. A functional FRC testing rig costs significantly more and takes up much more space when including the required Power Distribution, Radio, and wiring.*</p>
+<p>The completed prototype was developed for the team’s daily prototyping workflow. If you have any suggestions for improvement, or if you have any questions about how it works, please feel free to ask below!</p>
+<p>If anyone is interested in taking a closer look at the PCB layout files, or wants to build their own, you can also send a DM to our team's <a href="https://www.instagram.com/frc7130_future_shock?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==">Instagram</a>.</p>
+<p>We'd love to hear what kinds of custom prototyping tools other teams are running this season!</p>
+</section></div><section class="section"><h2>Resources &amp; original documentation</h2><div class="actions"><a class="btn" href="https://hackmd.io/@HTBK0o2XQSq0EphfU2jJEg/SyGwf1IBGe" rel="noopener noreferrer" target="_blank">Technical article ↗</a><a class="btn" href="https://github.com/benjaminliao7130/FRC7130_Motor_Board" rel="noopener noreferrer" target="_blank">Source code ↗</a><a class="btn" href="https://www.chiefdelphi.com/t/dual-motor-control-board-for-prototyping-powered-by-atmega328p/524315" rel="noopener noreferrer" target="_blank">Chief Delphi discussion ↗</a><a class="btn" href="https://wokwi.com/projects/470139142803249153" rel="noopener noreferrer" target="_blank">Wokwi circuit ↗</a></div></section></main><footer>Benjamin (Pang-Min) Liao · Engineering Portfolio · 2026<br/>Selected personal and team work; simulations and prototypes are labeled.</footer></body></html>
