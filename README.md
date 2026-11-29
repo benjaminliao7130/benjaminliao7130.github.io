@@ -1,4 +1,3 @@
-V3 — full engineering case studies. Upload all contents to repository root, replacing existing files. .nojekyll included. All articles are readable locally. Motor original images are externally hosted and may fail; replace with local copies when available. No confidential reports included. Review authorization for team photos and process-dependent simulation summaries before publication.
+# Engineering Portfolio V4
 
-V3.1: Four original motor-controller images are bundled locally. The unavailable fifth remote image was removed; technical text is retained.
-Deployment note: The HTML and CSS are updated; the four new motor image files are not yet committed. Local image paths fall back to their original HackMD URLs. Add the originals to assets/ to enable local hosting.
+Static GitHub Pages website. Shared style.css and site.js implement sticky navigation, article contents, responsive layouts and image viewing. Existing routes and CV are retained. Four motor images use original remote URLs pending local upload; no fabricated images. Original reports and confidential material are not included.
